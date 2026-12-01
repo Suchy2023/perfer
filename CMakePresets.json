@@ -1,0 +1,67 @@
+{
+	"version": 12,
+	"configurePresets": [
+		{
+		"name": "base",
+		"hidden": true,
+		"cacheVariables": {
+			"CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+			"VCPKG_MANIFEST_DIR": "${fileDir}"
+			}
+		},
+		{
+			"name": "debug_base",
+			"inherits": "base",
+			"hidden": true,
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": "Debug",
+				"CMAKE_CXX_FLAGS": "-Wall -Wextra -Wpedantic -Wconversion -Wshadow -fsanitize=address,undefined -g -O0 -march=native"
+			}
+		},
+		{
+			"name": "release_base",
+			"inherits": "base",
+			"hidden": true,
+			"cacheVariables":
+			{
+				"CMAKE_BUILD_TYPE": "Release",
+				"CMAKE_CXX_FLAGS": "-Wall -Wextra -Wpedantic -Wconversion -Wshadow -O3 -march=native"
+			}
+		},
+		{
+			"name": "debug",
+			"inherits": "debug_base",
+			"binaryDir": "${sourceDir}/build/debug"
+		},
+		{
+			"name": "release",
+			"inherits": "release_base",
+			"binaryDir": "${sourceDir}/build/release"
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "debug",
+			"configurePreset": "debug"
+		},
+		{
+			"name": "release",
+			"configurePreset": "release"
+		}
+	],
+	"testPresets": [
+		{
+			"name": "test-all",
+			"configurePreset": "debug",
+			"output":
+			{
+				"outputOnFailure": true
+			},
+			"execution": 
+			{
+				"noTestAction": "error",
+				"stopOnFailure": false
+			}
+		}
+	]
+}
