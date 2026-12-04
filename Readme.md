@@ -1,4 +1,4 @@
-# Project Name
+# Perfer
 
 Perfer is trivial header only linux based library for measuring performance.
 Right now it can measure only generalized hardware events such as: instructions, cycles, cache misses etc.
